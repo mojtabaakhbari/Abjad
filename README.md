@@ -1,70 +1,72 @@
-# Abjad
+# ابجد (Abjad)
 
-A React Native Android application for calculating **Persian/Arabic Abjad numerical values** and performing iterative **Batn (بطن)** letter expansions with arbitrary-precision (`BigInt`) arithmetic.
+یک اپلیکیشن اندروید ساخته‌شده با React Native برای محاسبه **مقدار عددی ابجد** حروف فارسی و عربی و انجام محاسبات مرحله‌ای **بطن حروف** با دقت محاسباتی نامحدود (`BigInt`).
 
-> **Compatibility Note:** This project was written in early 2024 using **React Native 0.73.4** (with Expo SDK 50 native modules). See [Prerequisites](#prerequisites) for the recommended Node.js, JDK, and Android SDK versions when building an APK today.
-
----
-
-## Features
-
-- **Flexible Text Input**: Enter Persian/Arabic text directly (up to 5,000,000 characters) or import a `.txt` file from device storage.
-- **Multi-Level Batn (بطن) Expansion**: Iteratively expands each letter into its spelled-out Abjad name (e.g., `ا` → `الف`, `ب` → `با`) for any chosen Batn depth while tracking letter frequencies using JavaScript `BigInt`.
-- **Frequency & Value Calculation**:
-  - Displays a modal with the full character frequency table (and copies the JSON table to the clipboard automatically).
-  - Calculates the total Abjad sum and total letter count.
-- **Quick Clipboard Actions**: One-tap buttons to copy the total letter count (`کپی تعداد حروف`), expanded Batn text (`کپی متن بطن`), or total Abjad value (`کپی ابجد بطن`).
-- **Customizable Letter Table**: Tap any letter in the on-screen Persian/Arabic keyboard grid to view or edit its spelled-out equivalent (`ابجد معادل`) or numeric value (`مقدار عددی`).
-- **Saved Abjad Presets**: Save custom Abjad mappings to local app storage, switch between saved profiles, or delete profiles (which resets back to the default mapping).
+> **نکته سازگاری:** این پروژه در اوایل سال ۱۴۰۳ (مارس ۲۰۲۴) با **React Native 0.73.4** و ماژول‌های **Expo SDK 50** نوشته شده است. برای ساخت بدون خطای APK، لطفاً نسخه‌های پیشنهادی ابزارها در بخش [پیش‌نیازها](#پیشنیازها) را رعایت کنید.
 
 ---
 
-## Tech Stack
+## امکانات
 
-- **Framework**: React Native `0.73.4` + React `18.2.0`
-- **Native Modules & UI Libraries**:
-  - `expo-file-system` & `expo-document-picker` — local preset storage and `.txt` file import
-  - `expo-clipboard` — copying results to clipboard
-  - `react-native-dialog` — input dialogs for Batn depth, letter editing, and saving presets
-  - `react-native-modal-selector` — dropdown selector for saved Abjad presets
-  - `react-native-toast-message` — status toast notifications
-  - `expo-radio-button` — switching between text input and file picker modes
+- **ورودی انعطاف‌پذیر متن:** امکان وارد کردن مستقیم متن فارسی/عربی (تا ۵٬۰۰۰٬۰۰۰ کاراکتر) یا انتخاب و بارگذاری فایل متنی (`.txt`) از حافظه دستگاه.
+- **محاسبه چندمرحله‌ای بطن حروف:** گسترش تکرارشونده هر حرف به معادل نوشتاری ابجد آن (مثلاً `ا` ← `الف`، `ب` ← `با`) تا هر شماره بطن دلخواه، با استفاده از `BigInt` برای جلوگیری از سرریز عددی در بطن‌های بالا.
+- **محاسبه فراوانی و مجموع ابجد:**
+  - نمایش جدول کامل فراوانی حروف در یک پنجره (Modal) و کپی خودکار خروجی JSON آن در کلیپ‌بورد.
+  - محاسبه مجموع عددی ابجد و تعداد کل حروف بطن نهایی.
+- **کپی سریع نتایج:** دکمه‌های آماده برای کپی کردن **تعداد حروف**، **متن بطن** و **عدد ابجد بطن** در کلیپ‌بورد.
+- **شخصی‌سازی جدول حروف:** با لمس هر حرف در صفحه‌کلید حروف داخل برنامه می‌توان معادل ابجد (نوشتاری) یا مقدار عددی آن را مشاهده یا ویرایش کرد.
+- **مدیریت ابجدهای ذخیره‌شده:** امکان ذخیره تنظیمات سفارشی ابجد روی حافظه داخلی برنامه، انتخاب از میان ابجدهای ذخیره‌شده، و حذف آن‌ها (با بازگشت به حالت پیش‌فرض).
 
 ---
 
-## Project Structure
+## فناوری‌های استفاده‌شده
+
+- **فریم‌ورک اصلی:** React Native `0.73.4` و React `18.2.0`
+- **کتابخانه‌ها و ماژول‌های کلیدی:**
+  - `expo-file-system` و `expo-document-picker` — ذخیره پروفایل‌های ابجد و خواندن فایل‌های `.txt`
+  - `expo-clipboard` — کپی نتایج در کلیپ‌بورد
+  - `react-native-dialog` — پنجره‌های ورود اطلاعات (انتخاب بطن، ویرایش حروف و نام‌گذاری ابجد)
+  - `react-native-modal-selector` — منوی انتخاب ابجدهای ذخیره‌شده
+  - `react-native-toast-message` — نمایش پیام‌های وضعیت (Toast)
+  - `expo-radio-button` — جابه‌جایی بین حالت ورود مستقیم متن و انتخاب فایل
+
+---
+
+## ساختار پروژه
 
 ```text
 .
-├── App.js              # Main application UI and Abjad/Batn calculation logic
-├── app.json            # App configuration (name, version, icons, Android package ID)
-├── babel.config.js     # Babel configuration
-├── package.json        # Dependencies and npm scripts
-├── package-lock.json   # Locked dependency tree
-└── assets/             # App icons, splash screen, and background image
+├── App.js              # کد اصلی رابط کاربری و منطق محاسبه ابجد و بطن
+├── app.json            # تنظیمات برنامه (نام، نسخه، آیکون‌ها و شناسه پکیج اندروید)
+├── babel.config.js     # تنظیمات Babel
+├── eas.json            # پیکربندی بیلد
+├── package.json        # وابستگی‌ها و اسکریپت‌های npm
+├── package-lock.json   # قفل نسخه وابستگی‌ها
+└── assets/             # آیکون‌ها، صفحه اسپلش و تصویر پس‌زمینه
 ```
 
 ---
 
-## Prerequisites
+## پیش‌نیازها
 
-Because this project uses **React Native 0.73.4**, use compatible toolchain versions to avoid Gradle/Metro errors:
+با توجه به استفاده پروژه از **React Native 0.73.4**، برای جلوگیری از خطاهای Gradle و Metro از نسخه‌های سازگار زیر استفاده کنید:
 
-- **Node.js**: `18.x` or `20.x` LTS (recommended via `nvm`)
-- **npm**: bundled with Node.js
-- **Java (JDK)**: **JDK 17** (required by React Native 0.73 / Gradle 8.3)
-- **Android Studio / Android SDK**:
-  - Android SDK Platform **34**
-  - Android SDK Build-Tools & Platform-Tools (`adb`)
-  - Environment variables configured:
-    ```bash
-    export ANDROID_HOME=$HOME/Android/Sdk
-    export PATH=$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools
-    ```
+- **نسخه Node.js:** نسخه `18.x` یا `20.x` LTS (پیشنهاد می‌شود با `nvm` نصب شود)
+- **ابزار npm:** همراه با Node.js
+- **نسخه Java (JDK):** حتماً **JDK 17** (مورد نیاز React Native 0.73 و Gradle 8.3)
+- **محیط Android Studio / Android SDK:**
+  - پلتفرم **Android SDK 34**
+  - ابزارهای `Build-Tools` و `Platform-Tools` (شامل `adb`)
+  - تنظیم متغیرهای محیطی سیستم:
+
+```bash
+export ANDROID_HOME=$HOME/Android/Sdk
+export PATH=$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools
+```
 
 ---
 
-## Installation
+## نصب وابستگی‌ها
 
 ```bash
 git clone https://github.com/mojtabaakhbari/Abjad.git
@@ -72,69 +74,69 @@ cd Abjad
 npm ci
 ```
 
-*(If `npm ci` reports peer dependency conflicts on a newer npm version, run `npm install --legacy-peer-deps`.)*
+*(در صورتی که با نسخه جدیدتر `npm` خطای تداخل peer dependency مشاهده کردید، از دستور `npm install --legacy-peer-deps` استفاده کنید.)*
 
 ---
 
-## Building an Android APK (Native Android / Gradle)
+## راهنمای ساخت فایل APK (روش نیتیو اندروید با Gradle)
 
-This project builds natively into an Android APK using Gradle (or Android Studio). Because the generated `android/` directory is not tracked in git, generate it once before running Gradle.
+ساخت خروجی اندروید این پروژه به صورت محلی و نیتیو با **Gradle** (یا **Android Studio**) انجام می‌شود. از آنجا که پوشه `android/` در مخزن گیت ذخیره نشده، ابتدا یک‌بار آن را تولید کرده و سپس APK را می‌سازیم.
 
-### 1. Generate the Native `android/` Project
+### ۱. تولید پوشه نیتیو `android/`
 
 ```bash
 npx expo prebuild --platform android
 ```
 
-This generates the native Android Gradle project (`android/`) configured with the app name, icons, splash screen, package ID, and all native modules from `package.json`.
+این دستور پروژه نیتیو اندروید (پوشه `android/`) را همراه با نام برنامه، آیکون‌ها، صفحه اسپلش، شناسه پکیج و تمام ماژول‌های نیتیو تعریف‌شده در `package.json` می‌سازد.
 
-### 2. Build the APK with Gradle
+### ۲. ساخت APK با Gradle
 
-#### Debug APK (quick testing)
+#### ساخت نسخه دیباگ (Debug APK) برای تست سریع
 
 ```bash
 cd android
 ./gradlew assembleDebug
 ```
 
-Output:
+مسیر فایل خروجی:
 ```text
 android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-#### Release APK (standalone build)
+#### ساخت نسخه انتشار (Release APK)
 
 ```bash
 cd android
 ./gradlew assembleRelease
 ```
 
-*(On Windows, use `gradlew.bat assembleRelease`.)*
+*(در سیستم‌عامل ویندوز از دستور `gradlew.bat assembleRelease` استفاده کنید.)*
 
-Output:
+مسیر فایل خروجی:
 ```text
 android/app/build/outputs/apk/release/app-release.apk
 ```
 
-### 3. Alternative: Build via Android Studio
+### ۳. روش جایگزین: ساخت با Android Studio
 
-1. Run `npx expo prebuild --platform android` to generate the `android/` folder.
-2. Open the `android/` directory in **Android Studio**.
-3. Wait for Gradle Sync to finish (ensure Gradle JDK is set to **JDK 17**).
-4. Go to **Build → Build Bundle(s) / APK(s) → Build APK(s)** (or **Generate Signed Bundle / APK...** for a signed release).
+1. ابتدا دستور `npx expo prebuild --platform android` را برای تولید پوشه `android/` اجرا کنید.
+2. پوشه `android/` را در **Android Studio** باز کنید.
+3. صبر کنید تا همگام‌سازی Gradle به پایان برسد (اطمینان حاصل کنید Gradle JDK روی **JDK 17** تنظیم شده باشد).
+4. از منوی بالا مسیر **Build → Build Bundle(s) / APK(s) → Build APK(s)** (یا برای نسخه امضاشده **Generate Signed Bundle / APK...**) را انتخاب کنید.
 
-### 4. Signing a Release APK (Optional, for Production Distribution)
+### ۴. امضای نسخه انتشار (اختیاری، برای انتشار عمومی)
 
-By default, the generated `android/app/build.gradle` signs release builds with the debug keystore so they can be installed directly for testing. For production distribution, create a release keystore:
+به صورت پیش‌فرض، تنظیمات تولیدشده در `android/app/build.gradle` نسخه `release` را با کلید دیباگ (debug keystore) امضا می‌کند تا برای تست مستقیم روی گوشی قابل نصب باشد. برای انتشار عمومی، یک keystore اختصاصی بسازید:
 
 ```bash
 keytool -genkeypair -v -storetype PKCS12 -keystore my-release-key.keystore \
   -alias my-key-alias -keyalg RSA -keysize 2048 -validity 10000
 ```
 
-Place `my-release-key.keystore` in `android/app/`, configure `signingConfigs.release` in `android/app/build.gradle` (with credentials stored in `android/gradle.properties`, never committed to git), and run `./gradlew assembleRelease`.
+فایل `my-release-key.keystore` را در مسیر `android/app/` قرار دهید، بخش `signingConfigs.release` را در `android/app/build.gradle` پیکربندی کنید (اطلاعات رمز را در `android/gradle.properties` نگه دارید و هرگز در گیت کامیت نکنید) و سپس دستور `./gradlew assembleRelease` را اجرا کنید.
 
-### 5. Install on a Connected Device
+### ۵. نصب مستقیم روی گوشی متصل
 
 ```bash
 adb install android/app/build/outputs/apk/release/app-release.apk
