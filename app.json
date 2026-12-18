@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "Abjad",
+    "slug": "Abjad2",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/ic_launcher.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "cover",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.mojtaba.cs.Abjad2"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "df27caaf-1504-408a-b222-553968d767b9"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/df27caaf-1504-408a-b222-553968d767b9"
+    }
+  }
+}
